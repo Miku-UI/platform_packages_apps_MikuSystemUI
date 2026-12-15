@@ -64,7 +64,7 @@ constructor(
     override fun start() {
         inflate()
         scope.launch {
-            val shadeFull = shadeInteractor.shadeExpansion.map { it >= 1f }
+            val shadeFull = shadeInteractor.shadeExpansionFlow.map { it >= 1f }
             val emptyDefault =
                 combine(
                     activeNotificationsInteractor.areAnyNotificationsPresent,
@@ -77,8 +77,8 @@ constructor(
             val shadeAllows =
                 combine(
                     shadeFull,
-                    shadeInteractor.qsExpansion,
-                    shadeModeInteractor.shadeMode,
+                    shadeInteractor.qsExpansionFlow,
+                    shadeModeInteractor.shadeModeFlow,
                     mediaCarouselInteractor.hasActiveMedia,
                 ) { full, qs, mode, hasMedia ->
                     val dual = mode is ShadeMode.Dual
