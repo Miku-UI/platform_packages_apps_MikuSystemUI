@@ -18,6 +18,7 @@ package com.miku.android.systemui.dagger;
 
 import com.android.systemui.dagger.GlobalModule;
 import com.android.systemui.dagger.GlobalRootComponent;
+import com.android.wm.shell.dagger.WMComponent;
 
 import javax.inject.Singleton;
 
@@ -30,6 +31,9 @@ public interface MikuGlobalRootComponent extends GlobalRootComponent {
     interface Builder extends GlobalRootComponent.Builder {
         MikuGlobalRootComponent build();
     }
+
+    @Override
+    WMComponent.Builder getWMComponentBuilder();
 
     @Override
     MikuSysUIComponent.Builder getSysUIComponent();
