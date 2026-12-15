@@ -40,6 +40,7 @@ import com.android.systemui.dump.DumpManager
 import com.android.systemui.media.NotificationMediaManager
 import com.android.systemui.media.controls.domain.pipeline.MediaDataManager
 import com.android.systemui.media.controls.shared.model.MediaData
+import com.android.systemui.media.remedia.data.model.MediaDataUtils
 import com.android.systemui.plugins.statusbar.StatusBarStateController
 import com.android.systemui.res.R
 import com.android.systemui.shade.NotificationShadeWindowView
@@ -171,7 +172,7 @@ constructor(
 
     override fun onPrimaryMetadataOrStateChanged(metadata: MediaMetadata?, state: Int) {
         this.metadata = metadata
-        playbackPlaying = NotificationMediaManager.isPlayingState(state)
+        playbackPlaying = MediaDataUtils.isPlayingState(state)
         refresh()
     }
 
